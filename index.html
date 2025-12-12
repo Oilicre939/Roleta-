@@ -1,0 +1,745 @@
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta da Sorte - Ganhe Megabytes!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a237e, #4a148c);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #FFD700;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+        
+        .rules {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .wheel-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 1s ease;
+        }
+        
+        .manual-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            animation: slideInRight 1s ease;
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto 30px;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+        }
+        
+        .wheel-item {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            left: 0;
+            top: 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .wheel-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a237e;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            z-index: 20;
+            color: #FF0000;
+            font-size: 40px;
+            filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.7));
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 16px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .spin-btn {
+            background: linear-gradient(to right, #FF416C, #FF4B2B);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .spin-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 65, 108, 0.6);
+        }
+        
+        .spin-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        .manual-btn {
+            background: linear-gradient(to right, #8A2BE2, #4B0082);
+            color: white;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .manual-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.6);
+        }
+        
+        input, select {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .spins-counter {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .spins-counter span {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .congratulations {
+            display: none;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a237e;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        .congratulations h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #1a237e;
+        }
+        
+        .congratulations p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .time-stamp {
+            font-weight: bold;
+            color: #FF0000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .winner-info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinning {
+            animation: spin 0.2s linear infinite;
+        }
+        
+        .result-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #FFD700;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .number-display {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a237e;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mb-award {
+            font-size: 1.5rem;
+            color: #00FF00;
+            font-weight: bold;
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .wheel-container {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-dice"></i> Roleta da Sorte <i class="fas fa-gift"></i></h1>
+            <p class="subtitle">Gire a roleta e ganhe a chance de receber megabytes! Você tem 3 giros gratuitos a cada 4 dias. Boa sorte!</p>
+            <div class="rules">
+                <p><i class="fas fa-info-circle"></i> <strong>Como funciona:</strong> Gire a roleta para sortear um número de 1 a 40. Se ganhar, faça um print da tela de parabéns e envie para o WhatsApp. Você também pode escolher manualmente um número da sorte.</p>
+            </div>
+        </header>
+        
+        <div class="spins-counter">
+            <p>Giros disponíveis: <span id="spins-count">3</span> de 3</p>
+            <p id="next-spin-info" style="display: none;">Seus giros serão atualizados em: <span id="countdown">4 dias</span></p>
+        </div>
+        
+        <div class="congratulations" id="congratulations-message">
+            <h3><i class="fas fa-trophy"></i> PARABÉNS! <i class="fas fa-trophy"></i></h3>
+            <p>Você ganhou <span id="mb-won">100</span>MB!</p>
+            <p>Número sorteado: <span id="winning-number">5</span></p>
+            <div class="time-stamp" id="time-stamp">Horário: Carregando...</div>
+            <p><strong>IMPORTANTE:</strong> Para receber seus megabytes, você deve:</p>
+            <p>1. Fazer um print da <strong>TELA INTEIRA</strong> (mostrando esta mensagem)</p>
+            <p>2. Enviar o print para o WhatsApp abaixo</p>
+            <p>3. Incluir seu número de telefone para receber os megabytes</p>
+            <div class="winner-info">
+                <p>Se não enviar o print, não poderá receber os megabytes.</p>
+            </div>
+            <button class="whatsapp-btn" id="whatsapp-winner-btn">
+                <i class="fab fa-whatsapp"></i> Enviar Print no WhatsApp
+            </button>
+        </div>
+        
+        <div class="main-content">
+            <section class="wheel-section">
+                <h2><i class="fas fa-redo-alt"></i> Gire a Roleta</h2>
+                <div class="wheel-container">
+                    <div class="pointer">
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                    <div class="wheel" id="wheel">
+                        <!-- Os números serão inseridos via JavaScript -->
+                    </div>
+                    <div class="wheel-center">
+                        SORTE
+                    </div>
+                </div>
+                
+                <div class="result-display">
+                    <div id="result">Gire a roleta!</div>
+                </div>
+                
+                <div class="controls">
+                    <button class="spin-btn" id="spin-btn">
+                        <i class="fas fa-redo-alt"></i> Girar Roleta
+                    </button>
+                    
+                    <div class="input-group" id="phone-input" style="display: none;">
+                        <label for="phone"><i class="fas fa-mobile-alt"></i> Número para receber MB:</label>
+                        <!--<input type="tel" id="phone" placeholder="Ex: 84XXXXXXX" maxlength="9">-->
+                        <input type="tel" id="phone" placeholder="Ex: 84XXXXXXX ou 85XXXXXXX" maxlength="9">
+                    </div>
+                    
+                    <button class="whatsapp-btn" id="whatsapp-btn" style="display: none;">
+                        <i class="fab fa-whatsapp"></i> Enviar para WhatsApp
+                    </button>
+                </div>
+            </section>
+            
+            <section class="manual-section">
+                <h2><i class="fas fa-hand-pointer"></i> Escolha Manual</h2>
+                <p>Escolha seu número da sorte (1 a 40) e envie diretamente:</p>
+                
+                <div class="input-group">
+                    <label for="manual-number"><i class="fas fa-star"></i> Seu número da sorte:</label>
+                    <input type="number" id="manual-number" min="1" max="40" placeholder="Escolha de 1 a 40">
+                </div>
+                
+                <div class="input-group">
+                    <label for="manual-phone"><i class="fas fa-mobile-alt"></i> Número para receber MB:</label>
+                    <!--<input type="tel" id="manual-phone" placeholder="Ex: 84XXXXXXX" maxlength="9">-->
+                    <input type="tel" id="manual-phone" placeholder="Ex: 84XXXXXXX ou 85XXXXXXX" maxlength="9">
+                </div>
+                
+                <button class="manual-btn" id="manual-send-btn">
+                    <i class="fab fa-whatsapp"></i> Enviar Número da Sorte
+                </button>
+                
+                <div class="rules" 
+                style="margin-top: 20px;">
+                    <p><i class="fas fa-exclamation-circle"></i> <strong>Importante:</strong> Você pode usar esta opção mesmo sem giros disponíveis na roleta.</p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-headset"></i> Suporte: <a href="https://wa.me/258842577015" target="_blank">+258 84 257 7015</a></p>
+            <p>Este site é apenas para fins de entretenimento. Os prêmios estão sujeitos à disponibilidade.</p>
+             <p>© 2025 Roleta da Sorte - Todos os direitos reservados</p>
+             <p>desenvolvido por Ercílio 👨🏼‍💻</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configurações do jogo (não visível para o usuário)
+        const ADMIN_PHONE = "842577015";
+        const MAX_SPINS = 3;
+        const SPIN_RESET_DAYS = 4;
+        const TOTAL_NUMBERS = 40;
+        const WINNING_NUMBERS = {
+            7: 100,   // Número 7 ganha 100MB
+            15: 200,  // Número 15 ganha 200MB
+            23: 310   // Número 23 ganha 310MB
+        };
+        // Probabilidade: 5 ganhadores a cada 40 giros
+        const WIN_RATE = 5/40;
+        
+        // Estado do jogo
+        let spinsLeft = MAX_SPINS;
+        let lastSpinDate = null;
+        let countdownInterval = null;
+        let isSpinning = false;
+        let currentResult = null;
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initWheel();
+            loadGameState();
+            updateUI();
+            updateMozambiqueTime();
+            setInterval(updateMozambiqueTime, 1000);
+            
+            // Event listeners
+            document.getElementById('spin-btn').addEventListener('click', spinWheel);
+            document.getElementById('whatsapp-btn').addEventListener('click', sendWhatsApp);
+            document.getElementById('manual-send-btn').addEventListener('click', sendManualChoice);
+            document.getElementById('whatsapp-winner-btn').addEventListener('click', sendWinnerWhatsApp);
+        });
+        
+        // Inicializa a roleta com números de 1 a 40
+        function initWheel() {
+            const wheel = document.getElementById('wheel');
+            wheel.innerHTML = '';
+            
+            for (let i = 1; i <= TOTAL_NUMBERS; i++) {
+                const angle = (i - 1) * (360 / TOTAL_NUMBERS);
+                const item = document.createElement('div');
+                item.className = 'wheel-item';
+                item.style.transform = `rotate(${angle}deg)`;
+                item.style.backgroundColor = i % 2 === 0 ? '#FFD700' : '#FFA500';
+                item.innerHTML = `<div style="transform: rotate(${-angle}deg); font-size: ${i < 10 ? '1.2rem' : '1rem'}">${i}</div>`;
+                wheel.appendChild(item);
+            }
+        }
+        
+        // Gira a roleta
+        function spinWheel() {
+            if (isSpinning || spinsLeft <= 0) return;
+            
+            isSpinning = true;
+            spinsLeft--;
+            saveGameState();
+            
+            const wheel = document.getElementById('wheel');
+            const spinBtn = document.getElementById('spin-btn');
+            const resultDiv = document.getElementById('result');
+            
+            // Desabilita o botão durante o giro
+            spinBtn.disabled = true;
+            resultDiv.innerHTML = "Girando...";
+            
+            // Gira a roleta
+            const spins = 5 + Math.random() * 5; // 5 a 10 voltas completas
+            const randomAngle = Math.floor(Math.random() * 360);
+            const totalRotation = spins * 360 + randomAngle;
+            
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+            
+            // Calcula o número resultante (1-40)
+            const normalizedAngle = 360 - (totalRotation % 360);
+            const numberIndex = Math.floor(normalizedAngle / (360 / TOTAL_NUMBERS));
+            currentResult = (numberIndex === 0 ? TOTAL_NUMBERS : numberIndex);
+            
+            // Verifica se é um ganhador (com probabilidade)
+            const isWinner = Math.random() < WIN_RATE;
+            let mbWon = 0;
+            
+            // Se for um ganhador, verifica se o número é premiado
+            if (isWinner && WINNING_NUMBERS[currentResult]) {
+                mbWon = WINNING_NUMBERS[currentResult];
+            }
+            
+            // Após a rotação terminar
+            setTimeout(() => {
+                isSpinning = false;
+                spinBtn.disabled = false;
+                
+                // Mostra o resultado
+                resultDiv.innerHTML = `
+                    <div class="number-display">${currentResult}</div>
+                    ${mbWon > 0 ? `<div class="mb-award">+${mbWon}MB!</div>` : ''}
+                `;
+                
+                // Mostra o campo de telefone e botão do WhatsApp
+                document.getElementById('phone-input').style.display = 'block';
+                document.getElementById('whatsapp-btn').style.display = 'flex';
+                
+                // Se ganhou megabytes, mostra a mensagem de parabéns
+                if (mbWon > 0) {
+                    showCongratulations(currentResult, mbWon);
+                }
+                
+                updateUI();
+            }, 4000);
+        }
+        
+        // Mostra mensagem de parabéns para ganhadores
+        function showCongratulations(number, mb) {
+            document.getElementById('winning-number').textContent = number;
+            document.getElementById('mb-won').textContent = mb;
+            document.getElementById('congratulations-message').style.display = 'block';
+            
+            // Rola para a mensagem
+            document.getElementById('congratulations-message').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Atualiza a interface do usuário
+        function updateUI() {
+            document.getElementById('spins-count').textContent = spinsLeft;
+            document.getElementById('spin-btn').disabled = spinsLeft <= 0;
+            
+            if (spinsLeft <= 0) {
+                document.getElementById('spin-btn').innerHTML = '<i class="fas fa-clock"></i> Giros Esgotados';
+                document.getElementById('next-spin-info').style.display = 'block';
+                startCountdown();
+            } else {
+                document.getElementById('spin-btn').innerHTML = '<i class="fas fa-redo-alt"></i> Girar Roleta';
+                document.getElementById('next-spin-info').style.display = 'none';
+            }
+        }
+        
+        // Inicia a contagem regressiva para novos giros
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            const resetDate = new Date(lastSpinDate);
+            resetDate.setDate(resetDate.getDate() + SPIN_RESET_DAYS);
+            
+            countdownInterval = setInterval(() => {
+                const now = new Date();
+                const diff = resetDate - now;
+                
+                if (diff <= 0) {
+                    clearInterval(countdownInterval);
+                    resetSpins();
+                    return;
+                }
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }, 1000);
+        }
+        
+        // Reseta os giros
+        function resetSpins() {
+            spinsLeft = MAX_SPINS;
+            lastSpinDate = new Date();
+            saveGameState();
+            updateUI();
+        }
+        
+        // Envia resultado via WhatsApp
+        function sendWhatsApp() {
+            const phone = document.getElementById('phone').value.trim();
+            if (!phone || phone.length !== 9 || !/^(84|85)\d{7}$/.test(phone)) {
+                alert("Por favor, insira um número de telefone válido (9 dígitos, começando com 84 ou 85)");
+                return;
+            }
+            
+            const message = `Roleta da Sorte\nNúmero sorteado: ${currentResult}\nMeu número para receber MB: ${phone}`;
+            const url = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+        
+        // Envia escolha manual via WhatsApp
+        function sendManualChoice() {
+            const number = document.getElementById('manual-number').value;
+            const phone = document.getElementById('manual-phone').value.trim();
+            
+            if (!number || number < 1 || number > 40) {
+                alert("Por favor, escolha um número entre 1 e 40");
+                return;
+            }
+            
+            if (!phone || phone.length !== 9 || !/^(84|85)\d{7}$/.test(phone)) {
+                alert("Por favor, insira um número de telefone válido (9 dígitos, começando com 84 ou 85)");
+                return;
+            }
+            
+            const message = `Escolha Manual - Roleta da Sorte\nMeu número da sorte: ${number}\nMeu número para receber MB: ${phone}`;
+            const url = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+        
+        // Envia mensagem de ganhador via WhatsApp
+        function sendWinnerWhatsApp() {
+            const message = `GANHADOR - Roleta da Sorte\nPrint da tela de parabéns enviado!\nNúmero premiado: ${document.getElementById('winning-number').textContent}\nMB ganhos: ${document.getElementById('mb-won').textContent}MB\nHorário: ${document.getElementById('time-stamp').textContent}`;
+            const url = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+        
+        // Atualiza o horário de Moçambique
+        function updateMozambiqueTime() {
+            // Moçambique está no fuso horário UTC+2
+            const now = new Date();
+            const mozambiqueTime = new Date(now.getTime() + (2 * 60 * 60 * 1000));
+            
+            const hours = mozambiqueTime.getUTCHours().toString().padStart(2, '0');
+            const minutes = mozambiqueTime.getUTCMinutes().toString().padStart(2, '0');
+            const seconds = mozambiqueTime.getUTCSeconds().toString().padStart(2, '0');
+            
+            document.getElementById('time-stamp').textContent = 
+                `Horário Moçambicano: ${hours}:${minutes}:${seconds}`;
+        }
+        
+        // Salva o estado do jogo no localStorage
+        function saveGameState() {
+            const gameState = {
+                spinsLeft: spinsLeft,
+                lastSpinDate: lastSpinDate ? lastSpinDate.getTime() : Date.now()
+            };
+            localStorage.setItem('roletaGameState', JSON.stringify(gameState));
+        }
+        
+        // Carrega o estado do jogo do localStorage
+        function loadGameState() {
+            const saved = localStorage.getItem('roletaGameState');
+            if (saved) {
+                const gameState = JSON.parse(saved);
+                spinsLeft = gameState.spinsLeft;
+                lastSpinDate = new Date(gameState.lastSpinDate);
+                
+                // Verifica se já passaram 4 dias desde o último giro
+                const now = new Date();
+                const daysSinceLastSpin = Math.floor((now - lastSpinDate) / (1000 * 60 * 60 * 24));
+                
+                if (daysSinceLastSpin >= SPIN_RESET_DAYS) {
+                    resetSpins();
+                }
+            } else {
+                // Primeira vez - inicializa
+                spinsLeft = MAX_SPINS;
+                lastSpinDate = new Date();
+                saveGameState();
+            }
+        }
+    </script>
+</body>
+</html>
